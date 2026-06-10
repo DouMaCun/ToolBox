@@ -1,0 +1,29 @@
+server:
+  port: 60003
+
+spring:
+  profiles:
+    active: dev
+  application:
+    name: toolbox-server
+  datasource:
+    druid:
+      driver-class-name: com.mysql.cj.jdbc.Driver
+      url: jdbc:mysql://localhost:3306/alspd-ai?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&useSSL=false
+      username: root
+      password: 654321
+
+mybatis-plus:
+  global-config:
+    db-config:
+      table-prefix: tool_
+      logic-delete-field: isDeleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  mapper-locations: classpath*:/mapper/**/*.xml
+
+toolbox:
+  ffmpeg-path: C:\tools\ffmpeg-8.1.1-full_build\ffmpeg-8.1.1-full_build\bin\ffmpeg.exe
